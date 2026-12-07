@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴퓨팅 파워의 부족을 개인이 직접 느끼다: 시사 병목을 뚫었더니 GPU 렌더 대기열 17시간 · 강PD 로그</title>
+<meta name="description" content="추론이 사람의 판단이라는 병목을 뚫자, 이번엔 그래픽카드가 병목이 됐다.">
+<meta name="naver-site-verification" content="08126fe2f9fece07e9a7d4ce506ffe5ac34effa9">
+<meta name="google-site-verification" content="DGgQ1KaoMWEGQy5mMYvWlhL2FhlGd11kbwJkMVg-3lE">
+<meta property="og:title" content="컴퓨팅 파워의 부족을 개인이 직접 느끼다: 시사 병목을 뚫었더니 GPU 렌더 대기열 17시간 · 강PD 로그">
+<meta property="og:description" content="추론이 사람의 판단이라는 병목을 뚫자, 이번엔 그래픽카드가 병목이 됐다.">
+<meta property="og:image" content="https://kelvin-kangpd.github.io/images/20261207-gpu-bottleneck/01-병목이동.webp">
+<link rel="alternate" type="application/rss+xml" title="강PD 로그" href="/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>강</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/">강PD 로그</a>
+    <nav class="cats"><a href="/">전체</a><a href="/category/work/">작업기록</a><a href="/category/thoughts/" class="on">생각</a><a href="/category/daily/">일상</a><a href="/category/review/">내돈내산</a><a href="/series/">시리즈</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="post"><header><a class="cat c-thoughts" href="/category/thoughts/">생각</a><h1>컴퓨팅 파워의 부족을 개인이 직접 느끼다: 시사 병목을 뚫었더니 GPU 렌더 대기열 17시간</h1><time>2026. 12. 7.</time></header><div class="prose"><p>추론이 사람의 판단이라는 병목을 뚫자, 이번엔 그래픽카드가 병목이 됐다.</p>
+<p><img alt="병목이 판단에서 GPU로, 다음은 전력으로 옮겨가는 흐름" src="/images/20261207-gpu-bottleneck/01-병목이동.webp" /></p>
+<h2 id="_1">병목은 늘 내 눈이었다</h2>
+<p>지금까지 영상 작업에서 가장 느린 구간은 사람의 판단이었다.</p>
+<p>AI가 영상을 만들어 주면 시사를 하나하나 돌려 보며 틀린 곳을 찾고, 고쳐 달라고 하고, 다시 확인했다. 자막이 밀렸는지, 컷이 어색한지, 물건이 화면 밖으로 나갔는지를 내 눈으로 봐야 했다. 한 편을 끝내려면 이걸 몇 번씩 되풀이했다.</p>
+<p>작업 속도는 결국 내가 얼마나 빨리 보고 판단하느냐로 정해졌다.</p>
+<h2 id="lint">lint와 폰 시사 페이지가 그 병목을 뚫었다</h2>
+<p>첫 번째는 lint 검증 기능이다. 내가 눈으로 찾던 오류를 렌더 전에 미리 걸러 주니 시사에서 고칠 거리가 빠르게 줄었다. 모델의 추론이 좋아지면서 처음부터 잘 나오는 영상도 늘었다.</p>
+<p>두 번째는 시사하는 방식이다. 예전엔 영상 하나를 보려면 작업 대화창에 일일이 들어가 결과를 보고 수정사항을 적어야 했다. 영상이 많아지면 대화창을 옮겨 다니는 것만으로 하루가 갔다.</p>
+<p>그래서 Tailscale로 집 데스크톱에 연결해, 폰에서 바로 여는 시사 전용 페이지를 만들었다.</p>
+<p><img alt="폰에서 연 시사 페이지, 대기 23편과 수정 요청·렌더해 버튼" src="/images/20261207-gpu-bottleneck/02-시사페이지.webp" /></p>
+<p>이 날은 시사 대기가 23편이었다. 영상을 보다 이상한 장면이 있으면 그 자리에서 코멘트를 적어 「수정 요청」을 보내고, 괜찮으면 「렌더해」 버튼 하나로 렌더를 건다.</p>
+<p><img alt="시사 페이지를 넘기며 확인하는 모습" src="/images/20261207-gpu-bottleneck/03-시사-넘기기.gif" /></p>
+<p>대화창에 들어갈 필요도, 책상 앞에 있을 필요도 없어졌다. 소파에서도 이동 중에도 폰으로 시사가 끝난다.</p>
+<p><img alt="시사 방식 전후 비교" src="/images/20261207-gpu-bottleneck/04-전후비교.webp" /></p>
+<p>lint가 고칠 거리를 줄였다면, 시사 페이지는 확인하는 시간 자체를 줄였다. 둘이 합쳐지면서 사람 쪽 병목이 뚫렸다. 그 대가로 「렌더해」를 누를 때마다 렌더 대기열이 한 칸씩 늘었다.</p>
+<h2 id="gpu">이번엔 GPU가 막혔다</h2>
+<p>검수가 빨라지자 결과물이 렌더 대기열에 쌓였다. 10개, 20개가 한꺼번에 밀렸다. 쌓인 걸 몰아서 동시에 돌렸더니 블렌더가 10개 넘게 떠 있었다. 다른 대화에서 Claude에게 남은 시간을 물어보니 예상 작업 시간이 <strong>17시간을 넘긴다</strong>고 했다.</p>
+<p>예전엔 내가 느려서 GPU가 놀았는데, 이제는 GPU가 느려서 내가 기다린다.</p>
+<p>그래서 노트북 그래픽카드까지 끌어다 쓰기로 했다. 노트북에 SSH 서버를 켜고 Tailscale로 이어서, 데스크톱이 노트북을 직접 조작하게 했다. 화면을 원격으로 띄워 보는 팀뷰어와는 다른 개념이다. 데스크톱 쪽 Claude가 명령으로 노트북에 업무 하나를 통째로 넘겨 거기서 돌린다. 노트북 쪽 준비는 노트북에 붙은 Claude 세션(Remote Control)에 폰으로 시켜서 끝냈다.</p>
+<p><img alt="폰에서 노트북 Claude에게 SSH 연결을 시키는 화면(계정 이름·IP는 가림)" src="/images/20261207-gpu-bottleneck/05-노트북SSH.webp" /></p>
+<p>그렇다고 17시간이 줄어든 건 아니다. 바뀐 건 <strong>순서</strong>다. 10개 넘게 한꺼번에 돌던 블렌더를 2개씩만 돌게 하고 나머지는 줄을 세웠다. GPU 하나에 전부 몰아 서로 발목을 잡던 걸, 차례대로 흘러가게 만든 거다.</p>
+<p>컴퓨터를 한 대 더 붙이는 건 병목을 넓히는 거지 없애는 게 아니다. 대기열이 늘어나는 속도가 GPU가 늘어나는 속도보다 빠르다.</p>
+<h2 id="gpu_1">뉴스에서 보던 GPU 부족이 내 책상까지 왔다</h2>
+<p>이게 나만의 일이 아니다. 2026년 내내 「GPU 부족」은 뉴스 단골이었다.</p>
+<table>
+<thead>
+<tr>
+<th>뉴스</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게이밍 GPU 공급 축소</td>
+<td>엔비디아가 보드 파트너들에게 2026년 11월~2027년 1월 게이밍 GPU 공급이 20~30% 줄어든다고 알렸다는 보도. AI 서버 칩 쪽으로 물량을 돌리기 위해서라고 한다(Android Headlines, 엔비디아 공식 확인은 없음)</td>
+</tr>
+<tr>
+<td>그래픽카드 값 상승</td>
+<td>MSI가 2026년을 「가장 어려운 해」라고 하며 RTX 50 시리즈 가격을 15~30% 올릴 계획이라는 보도(Wccftech). 메모리 부족과 AI 수요가 원인으로 꼽혔다</td>
+</tr>
+<tr>
+<td>메모리까지 부족</td>
+<td>AI 쪽 고대역폭 메모리(HBM)에 생산이 몰리면서 일반 그래픽카드용 메모리 값도 올랐다는 보도가 이어졌다</td>
+</tr>
+</tbody>
+</table>
+<p>AI 성능이 좋아질수록, 그 결과를 실제 영상 파일로 만드는 물리적인 연산이 더 필요해진다. 데이터센터 이야기로만 듣던 「컴퓨팅 파워 부족」을 그래픽카드 한 장에서 직접 겪었다.</p>
+<h2 id="_2">그다음은 전력일까</h2>
+<p>GPU 병목까지 뚫리면 다음은 전력일지도 모른다.</p>
+<p><img alt="IEA 전망, 데이터센터 전력 485TWh에서 950TWh로" src="/images/20261207-gpu-bottleneck/06-데이터센터전력.webp" /></p>
+<p>국제에너지기구(IEA)는 전 세계 데이터센터 전력 사용량이 2025년 485TWh에서 2030년 약 950TWh로 두 배 가까이 늘 것으로 본다. 2030년이면 세계 전력 수요의 약 3%다. 그림은 IEA 수치로 직접 만들었다.</p>
+<p>다만 개인 규모에선 아직 전력이 병목이 될 것 같지 않다. 노트북 하나 더 붙인다고 집 전기가 모자라지는 않는다. 당분간 내 병목은 전기요금이 아니라 그래픽카드 가격이다.</p>
+<p>일단 지금은 이렇다. 판단의 병목에서 빠져나왔더니 <strong>그래픽카드의 늪</strong>에 빠졌다.</p>
+<h2 id="_3">출처</h2>
+<table>
+<thead>
+<tr>
+<th>내용</th>
+<th>링크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게이밍 GPU 공급 축소 보도</td>
+<td><a href="https://www.androidheadlines.com/2026/11/nvidia-cuts-rtx-50-series-gpu-supply.html">Android Headlines</a></td>
+</tr>
+<tr>
+<td>MSI 가격 인상 계획 보도</td>
+<td><a href="https://wccftech.com/msi-calls-2026-the-most-difficult-year-as-it-faces-severe-memory-and-gpu-shortages/">Wccftech</a></td>
+</tr>
+<tr>
+<td>데이터센터 전력 전망</td>
+<td><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">IEA, Key Questions on Energy and AI</a></td>
+</tr>
+</tbody>
+</table></div><footer><a class="tag" href="/tag/AI/">#AI</a><a class="tag" href="/tag/엔비디아/">#엔비디아</a><a class="tag" href="/tag/데이터센터/">#데이터센터</a><a class="tag" href="/tag/자동화/">#자동화</a></footer></article><nav class="pager"><span></span><a href="/posts/escalator-ai/" class="r"><span>이전 글</span>AI 토큰 값이 사람 값보다 싸지면: 출근길 에스컬레이터를 닦던 어머님을 보며</a></nav>
+</main>
+<footer class="site">
+  <div class="wrap">© 2026 강준구 · <a href="/feed.xml">RSS</a></div>
+</footer>
+</body>
+</html>
